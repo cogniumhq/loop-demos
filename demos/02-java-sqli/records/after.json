@@ -1,0 +1,130 @@
+{
+  "schema": "cognium-recheck@0.4",
+  "scope": "files",
+  "files": [
+    "src/OrderController.java"
+  ],
+  "skipped": [],
+  "partialFiles": [],
+  "findings": [
+    {
+      "key": "CWE-1021|src/OrderController.java|vh6jwenre6cx43v5wjjj5xo44e|missing-x-frame-options",
+      "cwe": "CWE-1021",
+      "rule": "missing-x-frame-options",
+      "severity": "medium",
+      "file": "src/OrderController.java",
+      "line": 1,
+      "decl": {
+        "scheme": "ids@0.1",
+        "id": "vh6jwenre6cx43v5wjjj5xo44e",
+        "name": "com.example.orders/OrderController",
+        "kind": "module",
+        "bodyHash": "bmsk5hdsjvssiqb233qhdhlzcy",
+        "tokens": 81
+      },
+      "kind": "pass",
+      "evidence": {
+        "fingerprint": "c0c8953ef86dc9b8",
+        "sink": {
+          "file": "src/OrderController.java",
+          "line": 1,
+          "type": "missing-x-frame-options",
+          "code": "package com.example.orders;"
+        },
+        "hops": [],
+        "sanitizers_in_path": [],
+        "message": "HTTP handler does not set X-Frame-Options — vulnerable to clickjacking"
+      }
+    }
+  ],
+  "verdicts": [
+    {
+      "key": "CWE-1021|src/OrderController.java|vh6jwenre6cx43v5wjjj5xo44e|missing-x-frame-options",
+      "cwe": "CWE-1021",
+      "rule": "missing-x-frame-options",
+      "file": "src/OrderController.java",
+      "verdict": "still-present",
+      "severity": "medium",
+      "line": 1,
+      "evidence": {
+        "fingerprint": "c0c8953ef86dc9b8",
+        "sink": {
+          "file": "src/OrderController.java",
+          "line": 1,
+          "type": "missing-x-frame-options",
+          "code": "package com.example.orders;"
+        },
+        "hops": [],
+        "sanitizers_in_path": [],
+        "message": "HTTP handler does not set X-Frame-Options — vulnerable to clickjacking"
+      }
+    },
+    {
+      "key": "CWE-89|src/OrderController.java|dxza2zpg3qxsm6cvs2y7yas56q|sql_injection",
+      "cwe": "CWE-89",
+      "rule": "sql_injection",
+      "file": "src/OrderController.java",
+      "severity": "critical",
+      "line": 26,
+      "verdict": "gone",
+      "reason": "sanitized-by",
+      "sanitizers": [
+        {
+          "method": "ps.setString()",
+          "line": 30,
+          "sanitizes": [
+            "sql_injection"
+          ]
+        }
+      ],
+      "sanitizerCoversSink": true,
+      "evidence": {
+        "fingerprint": "e7d7824c0a97c2fc",
+        "source": {
+          "file": "src/OrderController.java",
+          "line": 24,
+          "type": "http_param",
+          "code": "public String find(@RequestParam String customer) throws SQLException {",
+          "params": [
+            {
+              "name": "customer",
+              "type": "String",
+              "annotations": [
+                "RequestParam"
+              ]
+            }
+          ]
+        },
+        "sink": {
+          "file": "src/OrderController.java",
+          "line": 26,
+          "type": "sql_injection",
+          "code": "ResultSet rs = st.executeQuery(\"SELECT * FROM orders WHERE customer = '\" + customer + \"'\");"
+        },
+        "hops": [
+          {
+            "file": "src/OrderController.java",
+            "line": 24,
+            "variable": "customer"
+          },
+          {
+            "file": "src/OrderController.java",
+            "line": 26,
+            "variable": "customer"
+          }
+        ],
+        "sanitizers_in_path": [],
+        "decl_sanitizers": [],
+        "confidence": 0.9
+      }
+    }
+  ],
+  "summary": {
+    "gone": 1,
+    "stillPresent": 1,
+    "newHigh": 0,
+    "newOther": 0,
+    "unknown": 0
+  },
+  "noNewHigh": "pass"
+}

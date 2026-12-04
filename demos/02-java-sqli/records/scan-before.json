@@ -1,0 +1,55 @@
+{
+  "schema": "cognium-scan@1",
+  "version": "5.1.1",
+  "timestamp": "2026-12-04T19:42:36.321Z",
+  "results": [
+    {
+      "file": "/private/tmp/loop-demos-repo/demos/02-java-sqli/src/OrderController.java",
+      "vulnerabilities": [
+        {
+          "type": "sql_injection",
+          "severity": "critical",
+          "message": "sql_injection vulnerability: tainted data flows from line 24 to line 26",
+          "line": 26,
+          "cwe": "CWE-89",
+          "category": "security",
+          "source": {
+            "file": "/private/tmp/loop-demos-repo/demos/02-java-sqli/src/OrderController.java",
+            "line": 24
+          },
+          "rule_id": "sql_injection",
+          "rule_title": "SQL Injection"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "/private/tmp/loop-demos-repo/demos/02-java-sqli/src/OrderController.java",
+      "status": "whole"
+    }
+  ],
+  "cross_file_taint_paths": [],
+  "cross_file_calls": [],
+  "cross_file_budget_exceeded": false,
+  "project_size_budget_exceeded": false,
+  "project_profile": {
+    "scanRoot": "/private/tmp/loop-demos-repo/demos/02-java-sqli/src",
+    "modules": [],
+    "unknownFileCount": 1
+  },
+  "summary": {
+    "filesScanned": 1,
+    "filesWithVulnerabilities": 1,
+    "totalVulnerabilities": 1,
+    "crossFileTaintPaths": 0,
+    "crossFileBudgetExceeded": false,
+    "errors": 0,
+    "filesWithParseErrors": 0,
+    "partialFiles": 0,
+    "entryPathDropped": 0,
+    "unsupportedFiles": 0,
+    "unsupportedFilesByExtension": {},
+    "executionSuccessful": true
+  }
+}
