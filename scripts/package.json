@@ -1,0 +1,11 @@
+{
+  "name": "loop-demos-scripts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Replay helpers for the loop-demos showcase: drive ticket-mcp, export logs.",
+  "dependencies": {
+    "@specifica/format": "0.1.0",
+    "nostr-tools": "2.25.2"
+  }
+}
