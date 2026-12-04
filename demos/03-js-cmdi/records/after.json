@@ -1,0 +1,80 @@
+{
+  "schema": "cognium-recheck@0.4",
+  "scope": "files",
+  "files": [
+    "src/convert.js"
+  ],
+  "skipped": [],
+  "partialFiles": [],
+  "findings": [],
+  "verdicts": [
+    {
+      "key": "CWE-78|src/convert.js|z3xoc2vj6skoddc4tzdvrg6k2q|command_injection",
+      "cwe": "CWE-78",
+      "rule": "command_injection",
+      "file": "src/convert.js",
+      "severity": "critical",
+      "line": 6,
+      "verdict": "gone",
+      "reason": "sanitized-by",
+      "sanitizers": [
+        {
+          "method": "execFile",
+          "line": 14,
+          "sanitizes": [
+            "command_injection",
+            "external_taint_escape"
+          ]
+        },
+        {
+          "method": "startsWith",
+          "line": 14,
+          "sanitizes": [
+            "path_traversal",
+            "external_taint_escape"
+          ]
+        }
+      ],
+      "sanitizerCoversSink": true,
+      "successorDecl": "src/convert:convert/<anonymous>@2.3.0.1.2",
+      "evidence": {
+        "fingerprint": "2dac33c9133f66c9",
+        "source": {
+          "file": "src/convert.js",
+          "line": 5,
+          "type": "http_param",
+          "code": "const file = req.query.file;"
+        },
+        "sink": {
+          "file": "src/convert.js",
+          "line": 6,
+          "type": "command_injection",
+          "code": "exec('convert ' + file + ' out.png', (err, stdout) => {"
+        },
+        "hops": [
+          {
+            "file": "src/convert.js",
+            "line": 5,
+            "method": "convert"
+          },
+          {
+            "file": "src/convert.js",
+            "line": 6,
+            "method": "convert"
+          }
+        ],
+        "sanitizers_in_path": [],
+        "decl_sanitizers": [],
+        "confidence": 0.85
+      }
+    }
+  ],
+  "summary": {
+    "gone": 1,
+    "stillPresent": 0,
+    "newHigh": 0,
+    "newOther": 0,
+    "unknown": 0
+  },
+  "noNewHigh": "pass"
+}
