@@ -63,9 +63,7 @@ run_demo() {
   echo "== $D: spec validates"
   node --input-type=module -e "
     import { readFileSync } from 'node:fs';
-    import { createRequire } from 'node:module';
-    const require = createRequire('$ROOT/scripts/package.json');
-    const f = require('@specifica/format');
+    const f = await import('$ROOT/scripts/node_modules/@specifica/format/dist/index.js');
     const d = '$W/.specifica/$SPEC/';
     const v = f.validate({ spec: readFileSync(d + 'spec.md', 'utf8'), design: readFileSync(d + 'design.md', 'utf8'), tasks: readFileSync(d + 'tasks.md', 'utf8') });
     if (!v.valid) { console.error(JSON.stringify(v)); process.exit(1); }
