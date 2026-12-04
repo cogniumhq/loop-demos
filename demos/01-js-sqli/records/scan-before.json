@@ -1,0 +1,93 @@
+{
+  "schema": "cognium-scan@1",
+  "version": "5.1.1",
+  "timestamp": "2026-12-04T19:45:30.586Z",
+  "results": [
+    {
+      "file": "/private/tmp/loop-demos-repo/demos/01-js-sqli/src/orders.js",
+      "vulnerabilities": [
+        {
+          "type": "sql_injection",
+          "severity": "critical",
+          "message": "sql_injection vulnerability: tainted data flows from line 4 to line 5",
+          "line": 5,
+          "cwe": "CWE-89",
+          "category": "security",
+          "source": {
+            "file": "/private/tmp/loop-demos-repo/demos/01-js-sqli/src/orders.js",
+            "line": 4
+          },
+          "rule_id": "sql_injection",
+          "rule_title": "SQL Injection"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "/private/tmp/loop-demos-repo/demos/01-js-sqli/src/orders.js",
+      "status": "whole"
+    }
+  ],
+  "cross_file_taint_paths": [
+    {
+      "id": "cf-ip-0-/private/tmp/loop-demos-repo/demos/01-js-sqli/src/orders.js:4→/private/tmp/loop-demos-repo/demos/01-js-sqli/src/orders.js:5",
+      "source": {
+        "file": "/private/tmp/loop-demos-repo/demos/01-js-sqli/src/orders.js",
+        "line": 4,
+        "type": "http_param",
+        "code": "  const customer = req.query.customer;"
+      },
+      "sink": {
+        "file": "/private/tmp/loop-demos-repo/demos/01-js-sqli/src/orders.js",
+        "line": 5,
+        "type": "sql_injection",
+        "cwe": "CWE-89",
+        "code": "  const rows = await pool.query(\"SELECT * FROM orders WHERE customer = '\" + customer + \"'\");"
+      },
+      "hops": [
+        {
+          "file": "/private/tmp/loop-demos-repo/demos/01-js-sqli/src/orders.js",
+          "method": "findOrders",
+          "line": 4,
+          "code": "  const customer = req.query.customer;",
+          "variable": ""
+        },
+        {
+          "file": "/private/tmp/loop-demos-repo/demos/01-js-sqli/src/orders.js",
+          "method": "findOrders",
+          "line": 5,
+          "code": "  const rows = await pool.query(\"SELECT * FROM orders WHERE customer = '\" + customer + \"'\");",
+          "variable": ""
+        }
+      ],
+      "sanitizers_in_path": [],
+      "path_exists": true,
+      "confidence": 0.85,
+      "rule_id": "cross-file-sql_injection",
+      "rule_title": "Cross-file SQL Injection"
+    }
+  ],
+  "cross_file_calls": [],
+  "cross_file_budget_exceeded": false,
+  "project_size_budget_exceeded": false,
+  "project_profile": {
+    "scanRoot": "/private/tmp/loop-demos-repo/demos/01-js-sqli/src",
+    "modules": [],
+    "unknownFileCount": 1
+  },
+  "summary": {
+    "filesScanned": 1,
+    "filesWithVulnerabilities": 1,
+    "totalVulnerabilities": 1,
+    "crossFileTaintPaths": 1,
+    "crossFileBudgetExceeded": false,
+    "errors": 0,
+    "filesWithParseErrors": 0,
+    "partialFiles": 0,
+    "entryPathDropped": 0,
+    "unsupportedFiles": 0,
+    "unsupportedFilesByExtension": {},
+    "executionSuccessful": true
+  }
+}

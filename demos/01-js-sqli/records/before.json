@@ -1,0 +1,58 @@
+{
+  "schema": "cognium-recheck@0.4",
+  "scope": "files",
+  "files": [
+    "src/orders.js"
+  ],
+  "skipped": [],
+  "partialFiles": [],
+  "findings": [
+    {
+      "key": "CWE-89|src/orders.js|s2kc6fpiagmjpbiv2q5k47mnha|sql_injection",
+      "cwe": "CWE-89",
+      "rule": "sql_injection",
+      "severity": "critical",
+      "file": "src/orders.js",
+      "line": 5,
+      "decl": {
+        "scheme": "ids@0.1",
+        "id": "s2kc6fpiagmjpbiv2q5k47mnha",
+        "name": "src/orders:findOrders",
+        "kind": "function",
+        "bodyHash": "46ogotjlhzmk3pmk7wj6ilzgam",
+        "tokens": 43
+      },
+      "kind": "flow",
+      "evidence": {
+        "fingerprint": "9d706bd6d736aeeb",
+        "source": {
+          "file": "src/orders.js",
+          "line": 4,
+          "type": "http_param",
+          "code": "const customer = req.query.customer;"
+        },
+        "sink": {
+          "file": "src/orders.js",
+          "line": 5,
+          "type": "sql_injection",
+          "code": "const rows = await pool.query(\"SELECT * FROM orders WHERE customer = '\" + customer + \"'\");"
+        },
+        "hops": [
+          {
+            "file": "src/orders.js",
+            "line": 4,
+            "method": "findOrders"
+          },
+          {
+            "file": "src/orders.js",
+            "line": 5,
+            "method": "findOrders"
+          }
+        ],
+        "sanitizers_in_path": [],
+        "decl_sanitizers": [],
+        "confidence": 0.85
+      }
+    }
+  ]
+}
