@@ -3,5 +3,8 @@
 
 function local_orders_find($customer) {
     global $DB;
-    return $DB->get_records_sql("SELECT * FROM {local_orders} WHERE customer = '" . $customer . "'");
+    if ($customer === '' || $customer === null) {
+        return [];
+    }
+    return $DB->get_records_sql("SELECT * FROM {local_orders} WHERE customer = ?", [$customer]);
 }

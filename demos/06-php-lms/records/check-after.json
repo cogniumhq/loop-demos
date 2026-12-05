@@ -1,0 +1,17 @@
+{
+ "tool": "loop-php-lint@1",
+ "file": "src/orders.php",
+ "verdicts": [
+  {
+   "rule": "sql-placeholders",
+   "call": 1,
+   "line": 9,
+   "verdict": "pass"
+  }
+ ],
+ "summary": {
+  "fail": 0,
+  "pass": 1,
+  "unknown": 0
+ }
+}
