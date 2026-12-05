@@ -1,0 +1,10 @@
+{
+ "tool": "axe-core@4.14.1",
+ "file": "src/signup.html",
+ "rule": "label",
+ "violations": [],
+ "summary": {
+  "fail": 0,
+  "pass": 1
+ }
+}

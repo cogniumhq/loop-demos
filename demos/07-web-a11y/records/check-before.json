@@ -1,0 +1,17 @@
+{
+ "tool": "axe-core@4.14.1",
+ "file": "src/signup.html",
+ "rule": "label",
+ "violations": [
+  {
+   "target": [
+    "input"
+   ],
+   "html": "<input type=\"email\" name=\"email\">"
+  }
+ ],
+ "summary": {
+  "fail": 1,
+  "pass": 0
+ }
+}
