@@ -16,6 +16,14 @@ to prove it. Nothing here is mocked except the apps under test.
 | [01-js-sqli](demos/01-js-sqli/) | Node + `pg` | R-SQL-01: bound parameters | CWE-89 critical | `$1` placeholder + 400 on missing input |
 | [02-java-sqli](demos/02-java-sqli/) | Java + Spring | R-JAVA-01: bound parameters | CWE-89 critical | `PreparedStatement` + 400 on missing input |
 | [03-js-cmdi](demos/03-js-cmdi/) | Node | R-CMD-01: no shell | CWE-78 critical | `execFile` argv + workspace containment |
+| [04-java-erp](demos/04-java-erp/) | Java, iDempiere-style | R-ERP-01: bound parameters | CWE-89 critical | `PreparedStatement` + blank guard |
+| [05-python-etl](demos/05-python-etl/) | Python, Databricks-style | R-DATA-01: bound parameters | CWE-89 critical | `%s` placeholder + presence guard |
+| [06-php-lms](demos/06-php-lms/) | PHP, Moodle-style | R-LMS-01: DML placeholders | lint: concatenated DML | `?` placeholder + empty guard |
+| [07-web-a11y](demos/07-web-a11y/) | HTML | R-A11Y-01: labelled controls | axe `label` violation | `<label for>` |
+
+Demos 01–05 are checked by Cognium Engine. Demos 06 and 07 show the loop
+accepting any check as evidence: PHP has no engine analyser, so 06 carries its
+own committed lint; 07 is checked by axe-core over jsdom.
 
 ## Layout
 
@@ -25,9 +33,10 @@ Every demo has the same shape:
 demos/01-js-sqli/
   README.md        # the walkthrough: each loop step with commands and expected output
   .specifica/      # the approved spec: principles, spec, design, tasks
-  src/             # the app, fixed (HEAD); the vulnerable state is tag demos/01-before
-  records/         # genuine artifacts of the runs below: scan, recheck, SARIF,
-                   # the skill answer, and the signed SharedContext log (JSONL)
+  src/             # the app, fixed (HEAD); the vulnerable state is tag demo-01-before
+  records/         # genuine artifacts of the runs below: scan, recheck, SARIF
+                   # (engine demos) or check records (06, 07), the skill answer,
+                   # and the signed SharedContext log (JSONL)
 ```
 
 `scripts/` holds the replay helpers: `sc-loop.mjs` (the SharedContext leg),
@@ -39,11 +48,11 @@ fresh, with assertions).
 - Node 20.19+
 - `ticket-mcp`: `cargo build --release -p sharedcontext --bin ticket-mcp` in a
   [sharedcontext](https://github.com/cogniumhq/sharedcontext) checkout (needs Rust 1.90+)
-- `cognium`: `npm install -g cognium@5`
+- `cognium`: `npm install -g cognium@5` (demos 01–05 only)
 - Network access for the SkillsRegistry step (reads only, no auth)
 
 The demos were produced with `cognium` 5.1.1, sharedcontext 0.2.0, `@specifica/format`
-0.1.0, and skillsregistry MCP 6.7.0.
+0.1.0, skillsregistry MCP 6.7.0, and (demo 07) axe-core 4.14.1 over jsdom 29.1.1.
 
 ## Replay a demo
 
