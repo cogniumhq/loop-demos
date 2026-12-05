@@ -1,0 +1,60 @@
+{
+  "schema": "cognium-recheck@0.4",
+  "scope": "files",
+  "files": [
+    "src/purge.py"
+  ],
+  "skipped": [],
+  "partialFiles": [],
+  "findings": [],
+  "verdicts": [
+    {
+      "key": "CWE-89|src/purge.py|ja7ey2uu36r5djk2nmtxhaq4q4|sql_injection",
+      "cwe": "CWE-89",
+      "rule": "sql_injection",
+      "file": "src/purge.py",
+      "severity": "critical",
+      "line": 13,
+      "verdict": "gone",
+      "reason": "sink-removed",
+      "evidence": {
+        "fingerprint": "b7719d4966fc5b01",
+        "source": {
+          "file": "src/purge.py",
+          "line": 10,
+          "type": "http_param",
+          "code": "batch_id = request.args.get('batch_id')"
+        },
+        "sink": {
+          "file": "src/purge.py",
+          "line": 13,
+          "type": "sql_injection",
+          "code": "cur.execute(\"DELETE FROM staging_events WHERE batch_id = '\" + batch_id + \"'\")"
+        },
+        "hops": [
+          {
+            "file": "src/purge.py",
+            "line": 10,
+            "method": "purge_batch"
+          },
+          {
+            "file": "src/purge.py",
+            "line": 13,
+            "method": "purge_batch"
+          }
+        ],
+        "sanitizers_in_path": [],
+        "decl_sanitizers": [],
+        "confidence": 0.85
+      }
+    }
+  ],
+  "summary": {
+    "gone": 1,
+    "stillPresent": 0,
+    "newHigh": 0,
+    "newOther": 0,
+    "unknown": 0
+  },
+  "noNewHigh": "pass"
+}

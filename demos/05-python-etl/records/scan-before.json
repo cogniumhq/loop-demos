@@ -1,0 +1,93 @@
+{
+  "schema": "cognium-scan@1",
+  "version": "5.1.1",
+  "timestamp": "2026-12-05T22:25:14.405Z",
+  "results": [
+    {
+      "file": "/private/tmp/loop-demos-repo/demos/05-python-etl/src/purge.py",
+      "vulnerabilities": [
+        {
+          "type": "sql_injection",
+          "severity": "critical",
+          "message": "sql_injection vulnerability: tainted data flows from line 10 to line 13",
+          "line": 13,
+          "cwe": "CWE-89",
+          "category": "security",
+          "source": {
+            "file": "/private/tmp/loop-demos-repo/demos/05-python-etl/src/purge.py",
+            "line": 10
+          },
+          "rule_id": "sql_injection",
+          "rule_title": "SQL Injection"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "/private/tmp/loop-demos-repo/demos/05-python-etl/src/purge.py",
+      "status": "whole"
+    }
+  ],
+  "cross_file_taint_paths": [
+    {
+      "id": "cf-ip-0-/private/tmp/loop-demos-repo/demos/05-python-etl/src/purge.py:10→/private/tmp/loop-demos-repo/demos/05-python-etl/src/purge.py:13",
+      "source": {
+        "file": "/private/tmp/loop-demos-repo/demos/05-python-etl/src/purge.py",
+        "line": 10,
+        "type": "http_param",
+        "code": "    batch_id = request.args.get('batch_id')"
+      },
+      "sink": {
+        "file": "/private/tmp/loop-demos-repo/demos/05-python-etl/src/purge.py",
+        "line": 13,
+        "type": "sql_injection",
+        "cwe": "CWE-89",
+        "code": "    cur.execute(\"DELETE FROM staging_events WHERE batch_id = '\" + batch_id + \"'\")"
+      },
+      "hops": [
+        {
+          "file": "/private/tmp/loop-demos-repo/demos/05-python-etl/src/purge.py",
+          "method": "purge_batch",
+          "line": 10,
+          "code": "    batch_id = request.args.get('batch_id')",
+          "variable": ""
+        },
+        {
+          "file": "/private/tmp/loop-demos-repo/demos/05-python-etl/src/purge.py",
+          "method": "purge_batch",
+          "line": 13,
+          "code": "    cur.execute(\"DELETE FROM staging_events WHERE batch_id = '\" + batch_id + \"'\")",
+          "variable": ""
+        }
+      ],
+      "sanitizers_in_path": [],
+      "path_exists": true,
+      "confidence": 0.85,
+      "rule_id": "cross-file-sql_injection",
+      "rule_title": "Cross-file SQL Injection"
+    }
+  ],
+  "cross_file_calls": [],
+  "cross_file_budget_exceeded": false,
+  "project_size_budget_exceeded": false,
+  "project_profile": {
+    "scanRoot": "/private/tmp/loop-demos-repo/demos/05-python-etl/src",
+    "modules": [],
+    "unknownFileCount": 1
+  },
+  "summary": {
+    "filesScanned": 1,
+    "filesWithVulnerabilities": 1,
+    "totalVulnerabilities": 1,
+    "crossFileTaintPaths": 1,
+    "crossFileBudgetExceeded": false,
+    "errors": 0,
+    "filesWithParseErrors": 0,
+    "partialFiles": 0,
+    "entryPathDropped": 0,
+    "unsupportedFiles": 0,
+    "unsupportedFilesByExtension": {},
+    "executionSuccessful": true
+  }
+}
