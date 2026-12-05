@@ -1,0 +1,65 @@
+{
+  "schema": "cognium-recheck@0.4",
+  "scope": "files",
+  "files": [
+    "src/InvoiceLookup.java"
+  ],
+  "skipped": [],
+  "partialFiles": [],
+  "findings": [
+    {
+      "key": "CWE-89|src/InvoiceLookup.java|nnydokqb5gi5lpcrmcc624b7yq|sql_injection",
+      "cwe": "CWE-89",
+      "rule": "sql_injection",
+      "severity": "critical",
+      "file": "src/InvoiceLookup.java",
+      "line": 14,
+      "decl": {
+        "scheme": "ids@0.1",
+        "id": "nnydokqb5gi5lpcrmcc624b7yq",
+        "name": "org.idempiere.demo:InvoiceLookup.grandTotalOf",
+        "kind": "method",
+        "bodyHash": "mgk23ekphyjl364p547d7auwiy",
+        "tokens": 51
+      },
+      "kind": "flow",
+      "evidence": {
+        "fingerprint": "399425c3c03b822e",
+        "source": {
+          "file": "src/InvoiceLookup.java",
+          "line": 12,
+          "type": "interprocedural_param",
+          "code": "public String grandTotalOf(String documentNo) throws SQLException {",
+          "params": [
+            {
+              "name": "documentNo",
+              "type": "String",
+              "annotations": []
+            }
+          ]
+        },
+        "sink": {
+          "file": "src/InvoiceLookup.java",
+          "line": 14,
+          "type": "sql_injection",
+          "code": "ResultSet rs = st.executeQuery(\"SELECT GrandTotal FROM C_Invoice WHERE DocumentNo = '\" + documentNo + \"'\");"
+        },
+        "hops": [
+          {
+            "file": "src/InvoiceLookup.java",
+            "line": 12,
+            "variable": "documentNo"
+          },
+          {
+            "file": "src/InvoiceLookup.java",
+            "line": 14,
+            "variable": "documentNo"
+          }
+        ],
+        "sanitizers_in_path": [],
+        "decl_sanitizers": [],
+        "confidence": 0.63
+      }
+    }
+  ]
+}
