@@ -1,0 +1,36 @@
+{
+  "team": "Your team name",
+  "campus": "Your college",
+  "campusTag": "",
+  "app": "Your app name",
+  "repo": "https://github.com/<your-org>/<your-repo>",
+  "members": [
+    {
+      "name": "Full name",
+      "role": "Spec owner",
+      "key": "student-spec",
+      "agent": "agent-spec",
+      "linkedin": "https://www.linkedin.com/in/<handle>",
+      "contributions": [
+        "https://github.com/cogniumhq/specifica/issues/<number>"
+      ]
+    },
+    {
+      "name": "Full name",
+      "role": "Builder",
+      "key": "student-build",
+      "agent": "agent-build",
+      "linkedin": "",
+      "contributions": []
+    },
+    {
+      "name": "Full name",
+      "role": "Gate owner",
+      "key": "student-gate",
+      "agent": "agent-gate",
+      "linkedin": "",
+      "contributions": []
+    }
+  ],
+  "skillsUsed": []
+}

@@ -186,8 +186,27 @@ run_demo() {
   echo "PASS $D"
 }
 
+run_team() {  # demo 08: a whole team on one team server (needs sharedcontext-service and sharedcontext-steward too)
+  command -v sharedcontext-service >/dev/null 2>&1 || fail "need sharedcontext-service (cargo install --locked sharedcontext)"
+  [ -n "$COGNIUM_BIN" ] || fail "need cognium (COGNIUM_BIN or PATH)"
+  W=$(mktemp -d)/team
+  "$ROOT/specathon/run-team-sample.sh" "$W" >/dev/null 2>&1 || fail "team run"
+  T="$W/transcript.md"
+  grep -q 'TRACE SCORE: 0/15 = 0%' "$T" || fail "trace does not start at 0"
+  grep -q 'claim refused: already_claimed' "$T" || fail "double claim not refused"
+  grep -q 'close refused: no_findings_seen_for_run' "$T" || fail "close before CI not refused"
+  grep -q 'TRACE SCORE: 15/15 = 100%' "$T" || fail "trace not 100%"
+  [ "$(awk '/## 6. Round 3/,/## 7/' "$T" | grep -c '^done ')" = 7 ] || fail "not every issue closed on evidence"
+  grep -q 'Suppressed 3 finding' "$T" || fail "gate"
+  grep -q 'edge-001 overlapping booking -> 409' "$T" || fail "smoke edge-001"
+  grep -q 'Booked until 20 Dec 2026, 12:00' "$T" || fail "smoke edge-008"
+  grep -q '"studentsWhoClosedOnEvidence": 3' "$T" || fail "work log"
+  echo "PASS 08-team-labloan ($T)"
+}
+
 case "${1:-}" in
-  all) run_demo 01-js-sqli; run_demo 02-java-sqli; run_demo 03-js-cmdi; run_demo 04-java-erp; run_demo 05-python-etl; run_demo 06-php-lms; run_demo 07-web-a11y ;;
+  all) run_demo 01-js-sqli; run_demo 02-java-sqli; run_demo 03-js-cmdi; run_demo 04-java-erp; run_demo 05-python-etl; run_demo 06-php-lms; run_demo 07-web-a11y; run_team ;;
   01-js-sqli|02-java-sqli|03-js-cmdi|04-java-erp|05-python-etl|06-php-lms|07-web-a11y) run_demo "$1" ;;
-  *) echo "usage: scripts/replay.sh 01-js-sqli|02-java-sqli|03-js-cmdi|04-java-erp|05-python-etl|06-php-lms|07-web-a11y|all" >&2; exit 2 ;;
+  08-team-labloan) run_team ;;
+  *) echo "usage: scripts/replay.sh 01-js-sqli|02-java-sqli|03-js-cmdi|04-java-erp|05-python-etl|06-php-lms|07-web-a11y|08-team-labloan|all" >&2; exit 2 ;;
 esac

@@ -1,0 +1,206 @@
+{
+  "project": "labloan-team",
+  "validation": [
+    {
+      "item": "mvp",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "rows": [
+    {
+      "item": "mvp",
+      "kind": "req",
+      "id": "req-001",
+      "status": "pending",
+      "ticked": false,
+      "text": "A lab assistant adds an item with a name, a category and an asset tag.",
+      "tests": 3,
+      "passing": 3,
+      "failing": 0,
+      "traced": true
+    },
+    {
+      "item": "mvp",
+      "kind": "req",
+      "id": "req-002",
+      "status": "pending",
+      "ticked": false,
+      "text": "A student books an item for a start and end time, giving their student ID.",
+      "tests": 1,
+      "passing": 1,
+      "failing": 0,
+      "traced": true
+    },
+    {
+      "item": "mvp",
+      "kind": "req",
+      "id": "req-003",
+      "status": "pending",
+      "ticked": false,
+      "text": "A student sees which items are free for a chosen start and end time.",
+      "tests": 1,
+      "passing": 1,
+      "failing": 0,
+      "traced": true
+    },
+    {
+      "item": "mvp",
+      "kind": "req",
+      "id": "req-004",
+      "status": "pending",
+      "ticked": false,
+      "text": "A lab assistant marks a booking as picked up, and later as returned.",
+      "tests": 1,
+      "passing": 1,
+      "failing": 0,
+      "traced": true
+    },
+    {
+      "item": "mvp",
+      "kind": "req",
+      "id": "req-005",
+      "status": "pending",
+      "ticked": false,
+      "text": "The home page lists overdue bookings: picked up and not returned after their end time.",
+      "tests": 2,
+      "passing": 2,
+      "failing": 0,
+      "traced": true
+    },
+    {
+      "item": "mvp",
+      "kind": "req",
+      "id": "req-006",
+      "status": "pending",
+      "ticked": false,
+      "text": "A student cancels their own booking before it starts.",
+      "tests": 1,
+      "passing": 1,
+      "failing": 0,
+      "traced": true
+    },
+    {
+      "item": "mvp",
+      "kind": "req",
+      "id": "req-007",
+      "status": "pending",
+      "ticked": false,
+      "text": "An item's page shows its booking history, newest first, with who changed what and when.",
+      "tests": 2,
+      "passing": 2,
+      "failing": 0,
+      "traced": true
+    },
+    {
+      "item": "mvp",
+      "kind": "edge",
+      "id": "edge-001",
+      "status": null,
+      "ticked": false,
+      "text": "A booking that overlaps another booking of the same item → refused, naming the slot it clashes with.",
+      "tests": 2,
+      "passing": 2,
+      "failing": 0,
+      "traced": true
+    },
+    {
+      "item": "mvp",
+      "kind": "edge",
+      "id": "edge-002",
+      "status": null,
+      "ticked": false,
+      "text": "A booking whose end is not after its start, or longer than MAX_BOOKING_DAYS → refused.",
+      "tests": 1,
+      "passing": 1,
+      "failing": 0,
+      "traced": true
+    },
+    {
+      "item": "mvp",
+      "kind": "edge",
+      "id": "edge-003",
+      "status": null,
+      "ticked": false,
+      "text": "A second item with the same asset tag (any letter case) → refused.",
+      "tests": 1,
+      "passing": 1,
+      "failing": 0,
+      "traced": true
+    },
+    {
+      "item": "mvp",
+      "kind": "edge",
+      "id": "edge-004",
+      "status": null,
+      "ticked": false,
+      "text": "Deleting an item that is picked up and not returned → refused; deleting any other item asks first.",
+      "tests": 1,
+      "passing": 1,
+      "failing": 0,
+      "traced": true
+    },
+    {
+      "item": "mvp",
+      "kind": "edge",
+      "id": "edge-005",
+      "status": null,
+      "ticked": false,
+      "text": "A name or note containing HTML or script → saved as typed and shown as plain text.",
+      "tests": 2,
+      "passing": 2,
+      "failing": 0,
+      "traced": true
+    },
+    {
+      "item": "mvp",
+      "kind": "edge",
+      "id": "edge-006",
+      "status": null,
+      "ticked": false,
+      "text": "An assistant action without the right ASSISTANT_PIN → refused, and nothing changes.",
+      "tests": 2,
+      "passing": 2,
+      "failing": 0,
+      "traced": true
+    },
+    {
+      "item": "mvp",
+      "kind": "edge",
+      "id": "edge-007",
+      "status": null,
+      "ticked": false,
+      "text": "A student cancelling someone else's booking, or one that has started → refused.",
+      "tests": 1,
+      "passing": 1,
+      "failing": 0,
+      "traced": true
+    },
+    {
+      "item": "mvp",
+      "kind": "edge",
+      "id": "edge-008",
+      "status": null,
+      "ticked": false,
+      "text": "A time typed in a form without a time zone → read as the lab's time zone (LAB_TZ), not the server's.",
+      "tests": 2,
+      "passing": 2,
+      "failing": 0,
+      "traced": true
+    }
+  ],
+  "orphanTests": [],
+  "statusDrift": [
+    "req-001",
+    "req-002",
+    "req-003",
+    "req-004",
+    "req-005",
+    "req-006",
+    "req-007"
+  ],
+  "traced": 15,
+  "total": 15,
+  "score": 100
+}

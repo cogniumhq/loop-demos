@@ -1,3 +1,9 @@
 node_modules/
 .DS_Store
 *.store/
+
+# specathon: never commit keys, server secrets or local env files
+keys/
+secrets/
+*.key
+.env

@@ -1,0 +1,53 @@
+# Issue form for the Cognium Autonomous Loop Specathon.
+# Maintainers: copy this file to .github/ISSUE_TEMPLATE/specathon.yml in each repository that takes specathon
+# reports (specifica, sharedcontext, skillsregistry, cognium-mcp, cognium-dev, loop-demos). GitHub applies the
+# labels below to every issue opened with this form, so students do not need permission to label issues.
+# Create the "specathon" label in the repository first.
+name: Specathon report
+description: A defect or gap found while building at the Cognium Autonomous Loop Specathon
+title: "[specathon] "
+labels: ["specathon"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Search open issues first; if yours is there, add a comment with your details instead.
+        Questions and how-to help go to Discussions. Never post exploit details for a security problem here:
+        email dev@cognium.net instead.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Package or tool version, for example cognium 5.2.0 or @specifica/format 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you ran
+      description: The exact command or steps, and your OS and Node version
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead
+      description: Paste the output. Remove keys, tokens and anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Smallest sample that shows it
+      description: A few lines of code or spec, or a link to a public repository
+  - type: input
+    id: team
+    attributes:
+      label: Team and college (optional)

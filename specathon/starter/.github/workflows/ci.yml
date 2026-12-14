@@ -1,0 +1,39 @@
+# Team CI for the Cognium Autonomous Loop Specathon: the checks .specifica/environment.md names for env-ci,
+# then the spec trace and the Cognium gate. The evidence file is what the organiser's CI bridge reads.
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request: { branches: [main] }
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  test-trace-gate:
+    runs-on: ubuntu-latest
+    env:
+      TEAM: ${{ vars.TEAM_NAME }}
+      APP: ${{ vars.APP_NAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm test
+      - name: Spec trace (every req/edge id has a passing test)
+        run: |
+          npm run -s trace
+          node -e "const t=require('./trace.json'); if (t.score < 100) { console.error('trace ' + t.score + '% < 100%'); process.exit(1) }"
+      - name: Cognium gate and evidence file
+        run: |
+          npm i -g cognium@5.2.0
+          npm run -s evidence > evidence.json
+          cat evidence.json
+          cognium scan . --severity high
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: specathon-evidence
+          path: |
+            trace.json
+            scan.json
+            evidence.json

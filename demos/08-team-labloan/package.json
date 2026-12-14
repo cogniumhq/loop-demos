@@ -1,0 +1,21 @@
+{
+  "name": "labloan",
+  "version": "0.1.0",
+  "description": "Booking app for a college lab's shared equipment, built spec-first from .specifica/mvp",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@specifica/format": "^0.1.0"
+  }
+}

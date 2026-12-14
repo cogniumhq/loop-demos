@@ -1,0 +1,23 @@
+{
+  "name": "cognium-loop-team-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
+    "test:tap": "node --test --test-reporter=tap test/*.test.js",
+    "trace": "npm run -s test:tap > trace.tap; node scripts/trace.mjs . trace.tap --json trace.json",
+    "evidence": "cognium scan . --severity high -f json -o scan.json > scan.log 2>&1; node scripts/evidence.mjs --team \"$TEAM\" --app \"$APP\" --trace trace.json --scan scan.json --scan-log scan.log",
+    "sc": "node tools/sc.mjs",
+    "showcase": "node scripts/showcase.mjs"
+  },
+  "devDependencies": {
+    "@specifica/format": "0.1.0",
+    "@noble/curves": "1.9.7",
+    "@noble/hashes": "1.8.2"
+  }
+}
