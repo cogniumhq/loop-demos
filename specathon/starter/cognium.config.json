@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "include": ["src/**/*.js", "src/**/*.ts"],
+  "exclude": ["**/test/**", "**/node_modules/**"],
+  "passes": {
+    "naming-convention": false,
+    "missing-public-doc": false,
+    "todo-in-prod": false
+  },
+  "suppressions": [],
+  "severity": "low"
+}

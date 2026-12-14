@@ -1,0 +1,11 @@
+node_modules/
+trace.tap
+trace.json
+scan.json
+scan.log
+evidence.json
+.sharedcontext/
+keys/
+data/
+.env
+*.key

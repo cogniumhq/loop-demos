@@ -1,0 +1,23 @@
+{
+  "members": {
+    "student-spec": {
+      "claims": 3,
+      "notes": 3,
+      "closedOnEvidence": 3,
+      "tasksDone": 0
+    },
+    "student-build": {
+      "claims": 2,
+      "notes": 2,
+      "closedOnEvidence": 2,
+      "tasksDone": 0
+    },
+    "student-gate": {
+      "claims": 2,
+      "notes": 2,
+      "closedOnEvidence": 2,
+      "tasksDone": 1
+    }
+  },
+  "studentsWhoClosedOnEvidence": 3
+}

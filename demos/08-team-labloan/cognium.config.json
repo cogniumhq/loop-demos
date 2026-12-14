@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "include": ["src/**/*.js"],
+  "exclude": ["**/test/**", "**/node_modules/**"],
+  "passes": {
+    "naming-convention": false,
+    "missing-public-doc": false,
+    "todo-in-prod": false
+  },
+  "suppressions": [
+    {
+      "pass": "xss",
+      "file": "src/app.js",
+      "snippet": "res.send(page(item.name,",
+      "reason": "False positive, triaged 2026-12-13: every value in the item page is passed through escapeHtml() (a recognised sanitizer); the flagged sources are ASSISTANT_PIN (never rendered) and LAB_TZ (only reaches Intl.DateTimeFormat, then escapeHtml). Proven by test edge-005 (script in name/category/asset tag is shown escaped on / and /items/:id)."
+    }
+  ],
+  "severity": "low"
+}

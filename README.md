@@ -20,10 +20,24 @@ to prove it. Nothing here is mocked except the apps under test.
 | [05-python-etl](demos/05-python-etl/) | Python, Databricks-style | R-DATA-01: bound parameters | CWE-89 critical | `%s` placeholder + presence guard |
 | [06-php-lms](demos/06-php-lms/) | PHP, Moodle-style | R-LMS-01: DML placeholders | lint: concatenated DML | `?` placeholder + empty guard |
 | [07-web-a11y](demos/07-web-a11y/) | HTML | R-A11Y-01: labelled controls | axe `label` violation | `<label for>` |
+| [08-team-labloan](demos/08-team-labloan/) | Node + Express, team of 3 | 7 requirements, 8 edge cases | 15 spec ids, 8 tasks | 7 issues closed on CI evidence, gate clean |
 
 Demos 01–05 are checked by Cognium Engine. Demos 06 and 07 show the loop
 accepting any check as evidence: PHP has no engine analyser, so 06 carries its
-own committed lint; 07 is checked by axe-core over jsdom.
+own committed lint; 07 is checked by axe-core over jsdom. Demo 08 runs the loop
+for a whole team: three students and their coding agents share one SharedContext
+server and build an app from an approved spec, closing each task on CI evidence.
+
+## Cognium Autonomous Loop Specathon
+
+[`specathon/`](specathon/) is everything a college team needs to build the way the
+loop works: a starter repository, the organiser's team-server scripts, and how to
+report defects and contribute back to these projects. Students start with:
+
+```sh
+git clone https://github.com/cogniumhq/loop-demos
+loop-demos/specathon/new-team.sh my-team-app
+```
 
 ## Layout
 
@@ -50,6 +64,8 @@ fresh, with assertions).
   [sharedcontext](https://github.com/cogniumhq/sharedcontext) checkout (needs Rust 1.90+)
 - `cognium`: `npm install -g cognium@5` (demos 01–05 only)
 - Network access for the SkillsRegistry step (reads only, no auth)
+- Demo 08 and the Specathon starter: Node 22.5+, and for the team server
+  `sharedcontext-service` and `sharedcontext-steward` (`cargo install --locked sharedcontext`)
 
 The demos were produced with `cognium` 5.1.1, sharedcontext 0.2.0, `@specifica/format`
 0.1.0, skillsregistry MCP 6.7.0, and (demo 07) axe-core 4.14.1 over jsdom 29.1.1.
@@ -60,7 +76,7 @@ From a clone of this repo (the replay reads the vulnerable sources from git tags
 
 ```sh
 cd scripts && npm ci && cd ..
-scripts/replay.sh 01-js-sqli    # or 02-java-sqli, 03-js-cmdi, all
+scripts/replay.sh 01-js-sqli    # or 02-java-sqli, 03-js-cmdi, 08-team-labloan, all
 ```
 
 The replay runs the loop in a temp directory and asserts each step: the spec
