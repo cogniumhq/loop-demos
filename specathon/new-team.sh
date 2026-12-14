@@ -17,4 +17,4 @@ cd "$dest"
 git init -q -b main
 npm install --silent
 echo "team repository ready in $(pwd)"
-echo "next: node tools/sc.mjs keygen student-<role> && node tools/sc.mjs keygen agent-<role>, then send both public keys to your organiser"
+echo "next: node tools/sc.mjs keygen student-<role> && node tools/sc.mjs keygen agent-<role>, then send both public keys to your college's organiser"

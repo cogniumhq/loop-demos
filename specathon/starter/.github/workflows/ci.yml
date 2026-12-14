@@ -1,5 +1,5 @@
 # Team CI for the Cognium Autonomous Loop Specathon: the checks .specifica/environment.md names for env-ci,
-# then the spec trace and the Cognium gate. The evidence file is what the organiser's CI bridge reads.
+# then the spec trace and the Cognium gate. The evidence file is what the college's CI bridge reads.
 name: ci
 on:
   push: { branches: [main] }

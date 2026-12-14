@@ -12,7 +12,7 @@ on evidence. Teams of 3 to 4 students build one small, real app the way the
 when it shows a passing test for every spec id the task names.
 
 Demos 01 to 07 show one change travelling through the loop. This folder is for
-teams: the starter every team copies, the organiser's scripts, and a recorded run of
+teams: the starter every team copies, the scripts colleges use to run team servers, and a recorded run of
 a whole team ([demo 08](../demos/08-team-labloan/)).
 
 ## Students: start your team repository
@@ -30,8 +30,8 @@ node tools/sc.mjs keygen student-build           # your key; use your role name
 node tools/sc.mjs keygen agent-build             # your coding agent's key
 ```
 
-Send both printed public keys to your organiser. The secret halves stay in `keys/`,
-which git ignores. Your organiser gives you the team server address:
+Send both printed public keys to your college's organiser. The secret halves stay in
+`keys/`, which git ignores. Your college gives you the team server address:
 `export SC_URL=<address>`.
 
 | Step | Who | Command |
@@ -45,7 +45,7 @@ which git ignores. Your organiser gives you the team server address:
 | Show your work | Everyone | Fill `team.json`, then `npm run -s showcase` writes `SHOWCASE.md` and a LinkedIn draft per student |
 
 Give `SKILL.md` to your coding agent first: it explains the Specifica format and the
-rule that a requirement is done only when its test passes. Your organiser hands out
+rule that a requirement is done only when its test passes. Your college hands out
 the full student guide.
 
 ## What is in here
@@ -54,14 +54,15 @@ the full student guide.
 | --- | --- | --- |
 | `new-team.sh` | Students | Makes a team repository from `starter/` |
 | `starter/` | Each team | `SKILL.md` for coding agents, `.specifica/` templates, `tools/sc.mjs` (team server client, Node only), `scripts/trace.mjs` (spec trace), `scripts/evidence.mjs` (evidence file), `scripts/showcase.mjs` (README showcase and LinkedIn drafts), CI workflow, Cognium config |
-| `organizer/` | Organisers | `team-server.sh` starts one team's SharedContext server; `register-team.sh` registers the students' and agents' public keys; `mcp-http.mjs` calls one server tool for debugging |
+| `organizer/` | College IT | `team-server.sh` starts one team's SharedContext server; `register-team.sh` registers the students' and agents' public keys; `mcp-http.mjs` calls one server tool for debugging |
 | `run-team-sample.sh` | Anyone | Plays a whole team on one machine and writes `transcript.md` |
 | `issue-template/specathon.yml` | Maintainers | The "Specathon report" issue form (see below) |
-| `brand/` | Organisers | The Cognium lockup and the Specathon banner |
+| `brand/` | Colleges | The Cognium lockup and the Specathon banner |
 
-## Organisers: one team server per team
+## Colleges: one team server per team
 
-Each team gets its own SharedContext server. It needs `sharedcontext-service` and
+Each college runs its own team servers, one SharedContext server per team, on a
+campus machine; Cognium does not host them. That machine needs `sharedcontext-service` and
 `sharedcontext-steward` (`cargo install --locked sharedcontext`), curl, openssl and
 python3.
 
@@ -71,9 +72,9 @@ specathon/organizer/register-team.sh <dir> <port> \
   person:student-spec:<public key> agent:agent-spec:<public key>:student-spec ...
 ```
 
-The server's two secret keys stay in `<dir>/secrets/` on the organiser's machine.
+The server's two secret keys stay in `<dir>/secrets/` on the college's machine.
 Students send only public keys and never receive the steward or system key. The CI
-bridge (`node tools/sc.mjs evidence ... --as system`) runs on the organiser's side
+bridge (`node tools/sc.mjs evidence ... --as system`) runs on the college's side
 and posts each CI run, which closes every issue whose ids all pass.
 
 ## See a whole team, recorded
@@ -123,7 +124,7 @@ your post with `#CogniumAutonomousLoop`, and follow
 
 ## Contact
 
-Organisers and colleges: [dev@cognium.net](mailto:dev@cognium.net).
+Colleges: [dev@cognium.net](mailto:dev@cognium.net).
 
 ## For maintainers: the specathon label
 

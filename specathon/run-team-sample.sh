@@ -40,14 +40,14 @@ commit_as() { echo "git add -A && git -c user.name=$1 -c user.email=$1@team.loca
 printf '# Cognium Autonomous Loop Specathon, Track 1: one team, recorded\n\nRecorded %s UTC. Node %s, cognium %s, git %s.\n' \
   "$(date -u +'%Y-%m-%d %H:%M')" "$(node --version)" "$(cognium --version | head -1 | awk '{print $NF}')" "$(git --version | awk '{print $3}')" >> "$T"
 
-# ---------- 1. organiser: team server ----------
-part "1. Organiser starts the team server"
-say "Run once per team by the organiser (Cognium or college IT). The two secret keys stay in \`team-server/secrets\`; students never see them."
-run "Organiser" "$RUN" "$HACK/organizer/team-server.sh labloan-team team-server $PORT"
+# ---------- 1. college IT: team server ----------
+part "1. College IT starts the team server"
+say "Run once per team by the college's IT contact. The two secret keys stay in \`team-server/secrets\`; students never see them."
+run "College IT" "$RUN" "$HACK/organizer/team-server.sh labloan-team team-server $PORT"
 
 # ---------- 2. students: keys ----------
 part "2. Each student makes two keys: one for themself, one for their coding agent"
-say "Students send only the printed public keys to the organiser. In the event each student does this on their own laptop."
+say "Students send only the printed public keys to the college's IT contact. In the event each student does this on their own laptop."
 mkdir -p "$REPO"; cp -r "$HACK/starter/." "$REPO/"; (cd "$REPO" && npm install --silent >/dev/null 2>&1)
 for s in spec build gate; do
   run "Student ($s)" "$REPO" "$(sc keygen student-$s) && $(sc keygen agent-$s)"
@@ -56,7 +56,7 @@ PUB() { (cd "$REPO" && node tools/sc.mjs pub "$1"); }
 regargs=""
 for s in spec build gate; do regargs+=" person:student-$s:$(PUB student-$s) agent:agent-$s:$(PUB agent-$s):student-$s"; done
 out="$("$HACK/organizer/register-team.sh" "$SERVER" "$PORT" $regargs 2>&1)"
-printf 'Organiser · `.`\n\n```console\n$ specathon/organizer/register-team.sh team-server %s \\\n    person:student-spec:<public key> agent:agent-spec:<public key>:student-spec \\\n    person:student-build:… agent:agent-build:…:student-build person:student-gate:… agent:agent-gate:…:student-gate\n%s\n```\n\n' "$PORT" "$out" >> "$T"; echo "$out"
+printf 'College IT · `.`\n\n```console\n$ specathon/organizer/register-team.sh team-server %s \\\n    person:student-spec:<public key> agent:agent-spec:<public key>:student-spec \\\n    person:student-build:… agent:agent-build:…:student-build person:student-gate:… agent:agent-gate:…:student-gate\n%s\n```\n\n' "$PORT" "$out" >> "$T"; echo "$out"
 
 # ---------- 3. spec owner: spec and tasks ----------
 part "3. Spec owner writes the spec and turns its tasks into team issues"
@@ -85,11 +85,11 @@ EOF
   mkdir -p "$REPO/test"; cp "$EX"/test/"$t".*.test.js "$REPO/test/" 2>/dev/null || true
 }
 round=0
-ci_run() { # the team's CI on push, then the organiser's CI bridge posts evidence
+ci_run() { # the team's CI on push, then the college's CI bridge posts evidence
   local run_id="ci-$1" sha
   sha="$(cd "$REPO" && git rev-parse --short HEAD)"
   SHOW=2 run "CI" "$REPO" "npm test 2>&1 | grep -E '^# (tests|pass|fail)' && npm run -s trace | tail -1"
-  MAXL=12 run "CI bridge (organiser)" "$REPO" "SC_KEYS=../team-server/secrets node tools/sc.mjs evidence --trace trace.json --run $run_id --sha $sha --as system"
+  MAXL=12 run "CI bridge (college IT)" "$REPO" "SC_KEYS=../team-server/secrets node tools/sc.mjs evidence --trace trace.json --run $run_id --sha $sha --as system"
 }
 for agents in "spec build gate" "spec build gate" "spec"; do
   round=$((round + 1))

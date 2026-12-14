@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # team-server.sh — start one team's SharedContext server and create its project.
-# Run by the organiser (Cognium or college IT) on the machine that hosts the team server.
+# Run by the college's IT contact on the machine that hosts the team server.
 # Needs: sharedcontext-service and sharedcontext-steward (cargo install --locked sharedcontext), curl, openssl, python3.
 #
 #   ./team-server.sh <team-name> <dir> [port]
 #
 # Creates <dir>/ with service.json, policy.json and data/, keeps the two secret keys in <dir>/secrets/ (0600),
 # starts the service on 127.0.0.1:<port> (default 7411) and signs project.created. Prints the project id.
-# Students reach the server through the organiser's HTTPS proxy, or over an SSH tunnel for a lab trial.
+# Students reach the server through the college's HTTPS proxy, or over an SSH tunnel for a lab trial.
 set -euo pipefail
 team="$1"; dir="$2"; port="${3:-7411}"
 mkdir -p "$dir/secrets" && cd "$dir"

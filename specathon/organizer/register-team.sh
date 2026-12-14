@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # register-team.sh — let a team's students and their coding agents write to the team server.
-# Run by the organiser in the server's directory (the one team-server.sh made).
+# Run by the college's IT contact in the server's directory (the one team-server.sh made).
 #
 #   ./register-team.sh <dir> <port> person:<label>:<pubkey> agent:<label>:<pubkey>:<owner label> ...
 #

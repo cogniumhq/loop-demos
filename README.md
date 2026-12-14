@@ -31,7 +31,7 @@ server and build an app from an approved spec, closing each task on CI evidence.
 ## Cognium Autonomous Loop Specathon
 
 [`specathon/`](specathon/) is everything a college team needs to build the way the
-loop works: a starter repository, the organiser's team-server scripts, and how to
+loop works: a starter repository, the scripts colleges use to run team servers, and how to
 report defects and contribute back to these projects. Students start with:
 
 ```sh

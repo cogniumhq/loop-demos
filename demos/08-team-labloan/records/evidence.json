@@ -2,9 +2,9 @@
   "schema": "cognium-specathon-track1-evidence@0.1",
   "team": "Sample team",
   "app": "LabLoan",
-  "commit": "7eda6a2",
-  "firstCommit": "2026-12-14T01:41:27+00:00",
-  "lastCommit": "2026-12-14T01:41:41+00:00",
+  "commit": "064cc80",
+  "firstCommit": "2026-12-14T02:09:36+00:00",
+  "lastCommit": "2026-12-14T02:09:51+00:00",
   "evidence": {
     "tracePercent": 100,
     "traced": 15,

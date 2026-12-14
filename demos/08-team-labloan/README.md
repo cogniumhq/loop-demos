@@ -35,9 +35,9 @@ Three agents ask at the same moment and each gets a different issue:
 
 ```
 $ node tools/sc.mjs claim-next --as agent-spec & … --as agent-build & … --as agent-gate & wait
-tk_…FRF2P  T1 Items: data model, add, list and delete rules (req-001, edge-003, edge-004)  agent-build
-tk_…T4EF5  T2 Bookings: overlap and length rules (req-002, edge-001, edge-002)             agent-spec
-tk_…1R88   T3 Availability search for a slot (req-003)                                     agent-gate
+tk_…AXVB   T2 Bookings: overlap and length rules (req-002, edge-001, edge-002)             agent-build
+tk_…QZP1   T1 Items: data model, add, list and delete rules (req-001, edge-003, edge-004)  agent-spec
+tk_…RRF    T3 Availability search for a slot (req-003)                                     agent-gate
 ```
 
 The server refuses the shortcuts: taking an issue another agent holds
@@ -47,7 +47,7 @@ The server refuses the shortcuts: taking an issue another agent holds
 ## 4. Check the change
 
 Each agent commits once per task, with tests named by spec id, and notes the commit
-on its issue. CI runs `npm test` and `npm run trace`; the organiser's CI bridge, which
+on its issue. CI runs `npm test` and `npm run trace`; the college's CI bridge, which
 holds the server's system key, posts the run as evidence:
 
 ```

@@ -8,7 +8,7 @@
 //   node sc.mjs note <node> <text…> --as <name>     add a working note (commit, test names…)
 //   node sc.mjs evidence --trace trace.json --run <id> --sha <sha> --as <system-key-name>
 //                                                   CI bridge: post findings.seen + evidence.attached for every
-//                                                   issue whose covered ids all pass (organiser's system key)
+//                                                   issue whose covered ids all pass (the team server's system key, held by college IT)
 //   node sc.mjs close <node> --run <id>             ask the server to close an issue on that run's evidence
 //   node sc.mjs claim <node> --as <name>           claim one named issue
 //   node sc.mjs done <node> --run <id> --as <name> mark a task with no spec id done (a person)
