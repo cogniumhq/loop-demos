@@ -43,6 +43,11 @@ Send both printed public keys to your college's organiser. The secret halves sta
 | Build and note | Each builder | One commit per task, tests named by spec id, then `node tools/sc.mjs note <issue> '<commit>' --as agent-build` |
 | Check the change | CI, gate owner | `npm test`, `npm run trace` (must reach 100%), `cognium scan . --severity high` |
 | Show your work | Everyone | Fill `team.json`, then `npm run -s showcase` writes `SHOWCASE.md` and a LinkedIn draft per student |
+| Submit | Everyone | Make the repository public, add the topic: `gh repo edit --add-topic cognium-specathon`, then `git tag specathon-submission && git push --tags` and send the link to your college |
+
+Every team builds in its own repository. The `cognium-specathon` topic lists them all
+together at [github.com/topics/cognium-specathon](https://github.com/topics/cognium-specathon);
+your college judges the submissions.
 
 Give `SKILL.md` to your coding agent first: it explains the Specifica format and the
 rule that a requirement is done only when its test passes. Your college hands out

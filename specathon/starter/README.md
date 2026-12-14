@@ -24,6 +24,10 @@ node tools/sc.mjs board        # every issue, its state and who holds it
 
 Never commit `keys/` or a `.env` file; `.gitignore` already leaves them out.
 
+When you submit, add the GitHub topic `cognium-specathon`
+(`gh repo edit --add-topic cognium-specathon`) so your project is listed with the others,
+and tag the commit you hand in: `git tag specathon-submission && git push --tags`.
+
 ## Found a defect in the tools?
 
 Report it in the repository where it lives (see
